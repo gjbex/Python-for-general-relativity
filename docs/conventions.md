@@ -18,6 +18,14 @@ alone.
 - Module 2 uses the Schwarzschild exterior with signature $(+,-,-,-)$ and
   Schwarzschild radius $r_s=2GM/c^2$, where $G$ is Newton's gravitational
   constant and $M$ is the central mass.
+- Module 3 uses $w=p/r$, $p=h^2/(GM)$ and
+  $\varepsilon=GM/(pc^2)$, with azimuth $\phi$ as the independent variable.
+  The input called eccentricity is exactly Newtonian only when
+  $\varepsilon=0$.
+- Module 4 uses $u=GM/(rc^2)$ and dimensionless impact parameter
+  $B=bc^2/(GM)$. In these variables the horizon is at $u=1/2$, the photon
+  sphere at $u=1/3$ and the exact capture threshold is
+  $B_{\mathrm{crit}}=3\sqrt{3}$.
 - Core numerical calculations are dimensionless. A notebook must make any
   conversion to SI or geometric units explicit.
 - Coordinate quantities, proper quantities and observer-dependent measurements
@@ -30,6 +38,10 @@ A successful library call is not accepted as proof of correctness. Depending
 on the problem, notebooks and tests use analytical limits, original-equation
 residuals, invariants, conservation laws, independent methods or convergence
 studies.
+
+Event-driven classifications may be `undetermined` when an integration ends
+before a defining event occurs. That state must not be silently converted into
+a physical class.
 
 
 ## Notebook structure and outputs

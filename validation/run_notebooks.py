@@ -21,6 +21,13 @@ DEFAULT_NOTEBOOKS = [
     "source-code/02_curved_spacetime/02_flamms_paraboloid.ipynb",
     "hands-on/01_special_relativity/solutions/interval_invariance_solution.ipynb",
     "hands-on/02_curved_spacetime/solutions/proper_distance_solution.ipynb",
+    "source-code/03_geodesics/01_orbit_equation.ipynb",
+    "source-code/03_geodesics/02_perihelion_precession.ipynb",
+    "source-code/03_geodesics/03_effective_potential.ipynb",
+    "hands-on/03_geodesics/solutions/weak_field_precession_solution.ipynb",
+    "source-code/04_gravitational_lensing/01_photon_trajectories.ipynb",
+    "source-code/04_gravitational_lensing/02_critical_impact_parameter.ipynb",
+    "hands-on/04_gravitational_lensing/solutions/critical_impact_parameter_solution.ipynb",
 ]
 
 

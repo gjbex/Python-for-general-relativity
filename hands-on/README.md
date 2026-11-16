@@ -23,3 +23,7 @@ exercise is the completion check for its module.
   interval invariance at high Lorentz factors.
 - [`02_curved_spacetime/`](02_curved_spacetime/): compare coordinate and proper
   radial distance near the Schwarzschild radius.
+- [`03_geodesics/`](03_geodesics/): separate numerical convergence from
+  weak-field approximation error in perihelion precession.
+- [`04_gravitational_lensing/`](04_gravitational_lensing/): resolve the photon
+  capture threshold without discarding undetermined classifications.

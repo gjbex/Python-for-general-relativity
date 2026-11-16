@@ -9,9 +9,13 @@ Explanatory notebooks and small numerical routines for the training.
    kinematics, Lorentz transformations, invariants and Minkowski diagrams.
 2. [`02_curved_spacetime/`](02_curved_spacetime/): Schwarzschild time
    dilation, proper radial distance and Flamm's paraboloid.
+3. [`03_geodesics/`](03_geodesics/): relativistic orbit integration,
+   event-based perihelion precession, convergence and circular-orbit stability.
+4. [`04_gravitational_lensing/`](04_gravitational_lensing/): photon capture,
+   scattering and the critical impact parameter.
 
 The remaining modules in `IMPLEMENTATION_PLAN.md` have not yet been
-implemented. Modules 1 and 2 pass automated checks but still need independent
+implemented. Modules 1--4 pass automated checks but still need independent
 domain review and participant pilots before release.
 
 

@@ -36,3 +36,19 @@ def schwarzschild() -> ModuleType:
         "source-code/02_curved_spacetime/schwarzschild.py",
         "schwarzschild",
     )
+
+
+@pytest.fixture(scope="session")
+def relativistic_orbits() -> ModuleType:
+    return load_module(
+        "source-code/03_geodesics/relativistic_orbits.py",
+        "relativistic_orbits",
+    )
+
+
+@pytest.fixture(scope="session")
+def photon_orbits() -> ModuleType:
+    return load_module(
+        "source-code/04_gravitational_lensing/photon_orbits.py",
+        "photon_orbits",
+    )

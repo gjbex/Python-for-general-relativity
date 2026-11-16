@@ -1,6 +1,6 @@
 # Python for General Relativity implementation plan
 
-**Status:** milestones 0 and 1 technically implemented; review and pilot gates remain
+**Status:** milestones 0--2 technically implemented; review and pilot gates remain
 
 **Source:** `python_for_general_relativity.md`
 
@@ -36,6 +36,8 @@ that release.
 | Milestone 0 foundation | Participant documentation, notation conventions, Pixi environment and lockfile, Conda fallback, setup verification, unit-test task and clean-kernel notebook runner | Choose the license and appoint named domain reviewers; validate an additional participant platform before advertising it |
 | Module 1 | Three explanatory notebooks, module-local numerical routines, one reasoning-based starter exercise, complete solution and automated invariant checks | Relativity-domain review, teaching review and representative self-paced/instructor-led pilots |
 | Module 2 | Two explanatory notebooks, module-local quadrature and embedding routines, one reasoning-based starter exercise, complete solution and analytical cross-checks | Relativity-domain review, teaching review and representative self-paced/instructor-led pilots |
+| Module 3 | Three explanatory notebooks, dimensionless orbit routines, a convergence-and-diagnosis exercise, complete solution, Newtonian-limit checks, invariant checks and root/stability tests | Relativity-domain review, teaching review and representative self-paced/instructor-led pilots |
+| Module 4 | Two explanatory notebooks, event-classified photon routines, a guarded-threshold exercise, complete solution, first-integral checks and exact critical-value comparison | Relativity-domain review, teaching review and representative self-paced/instructor-led pilots |
 | Duration | Explicitly left open in participant documentation and templates | Determine only after the complete material exists and both delivery modes have been piloted |
 
 `training.toml` and fixed schedules are deliberately deferred because their
@@ -627,11 +629,11 @@ A module is complete only when all of the following are true:
 1. Choose the license before public distribution.
 2. Appoint a relativity reviewer now and a gravitational-wave data reviewer
    before modules 5--7.
-3. Conduct separate self-paced and instructor-led pilots for modules 1 and 2;
+3. Conduct separate self-paced and instructor-led pilots for modules 1--4;
    record observed timings without extrapolating them to the unfinished course.
 4. Revise the notebook and exercise contract from the pilot and review evidence.
 5. Validate the setup, tests and notebooks on one additional participant
    platform before advertising that platform.
-6. Start milestone 2 only after the module-1 and module-2 corrections are
-   incorporated, so avoidable convention or pacing problems are not copied into
-   the ODE-based material.
+6. Review and pilot milestone 2 before starting waveform generation, so event,
+   tolerance and notation problems are not copied into later ODE and signal
+   material.

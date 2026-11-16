@@ -275,16 +275,19 @@ Every notebook should identify its physical assumptions, prerequisites, computat
 | 4 | Detector data, matched filtering, parameter estimation, GW150914 capstone | Candidate standalone training |
 | 5 | Parallel computing and advanced numerical experiments | Optional HPC-oriented follow-up |
 
-Suggested delivery formats (indicative, not commitments):
+The material should support two delivery modes:
 
-| Format | Duration |
-| --- | --- |
-| Alternative examples in Scientific Python | Existing delivery schedule |
-| Introduction to computational relativity | 4 hours, selected examples |
-| Python for General Relativity | 12–16 hours, selected core modules |
-| Advanced gravitational wave computing | Additional 8 hours |
+- self-paced learning through the complete documented notebook and exercise
+  path;
+- instructor-led sessions that select material appropriate to their audience
+  while retaining the notebooks as the persistent reference.
 
-Pilot the introductory material in Scientific Python before committing to a standalone delivery. The amount of physics background required and the actual exercise completion times should inform the final curriculum and duration.
+No duration should be assigned until the material is complete and
+representative self-paced and instructor-led pilots have measured setup,
+explanation, exercise, discussion and troubleshooting time. Pilot the
+introductory material before committing to a standalone schedule. The amount
+of physics background required and the actual exercise completion times should
+inform the final curriculum and duration.
 
 ## 11. Future extension towards HPC
 

@@ -39,12 +39,11 @@ is:
 6. gravitational-wave detection;
 7. a synthetic and, optionally, observational capstone.
 
-Modules 1 and 2 are implemented and pass automated numerical and notebook
-checks, but still require independent domain review and participant pilots.
-Later modules are planned but are not yet participant-ready. A future
-instructor-led schedule will include setup, questions, exercises, solution
-discussion, breaks and contingency rather than reporting only presentation
-time.
+Modules 1--4 are implemented and pass automated numerical and notebook checks,
+but still require independent domain review and participant pilots. Later
+modules are planned but are not yet participant-ready. A future instructor-led
+schedule will include setup, questions, exercises, solution discussion, breaks
+and contingency rather than reporting only presentation time.
 
 
 ## Training materials
@@ -82,9 +81,9 @@ Required prerequisites are:
 - elementary calculus and linear algebra;
 - the ability to run a Jupyter notebook and read a short Python function.
 
-Familiarity with mechanics and ordinary differential equations will be useful
-for later modules, but is not required for modules 1 and 2. General relativity,
-tensor calculus and gravitational-wave data-analysis packages are not assumed.
+Familiarity with mechanics and ordinary differential equations is required for
+modules 3 and 4, but not for modules 1 and 2. General relativity, tensor
+calculus and gravitational-wave data-analysis packages are not assumed.
 
 
 ### Quick self-assessment
@@ -104,6 +103,11 @@ the notebooks provide enough explanation to proceed slowly in self-paced mode.
 An introductory NumPy course remains a more efficient prerequisite for a fast
 instructor-led session.
 
+Before modules 3 and 4, you should additionally be able to rewrite a simple
+second-order ODE as two first-order equations and interpret a root of a scalar
+function. The notebooks introduce SciPy's interfaces, but not the underlying
+calculus from scratch.
+
 
 ### Software and access requirements
 
@@ -112,16 +116,17 @@ environment and run JupyterLab. The initial locked Pixi environment is
 validated on Linux. The Conda-compatible environment is provided for other
 platforms but has not yet received the same clean-environment validation.
 
-Modules 1 and 2 work offline after installation. They require no account,
-remote service, GPU or observational data download.
+Modules 1--4 work offline after installation. They require no account, remote
+service, GPU or observational data download.
 
 
 ## Level of the Material
 
 Modules 1 and 2 are introductory to intermediate scientific Python applied to
-relativity. Later planned modules progress to intermediate numerical methods
-and signal processing. Optional tensor algebra, ray tracing and observational
-data analysis will be advanced extensions rather than hidden prerequisites.
+relativity. Modules 3 and 4 are intermediate numerical-methods material.
+Later planned modules progress to signal processing. Optional tensor algebra,
+ray tracing and observational data analysis will be advanced extensions rather
+than hidden prerequisites.
 
 
 ## Trainer(s)
