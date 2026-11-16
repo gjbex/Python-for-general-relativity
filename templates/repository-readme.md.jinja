@@ -1,0 +1,54 @@
+<!-- Generated from training.toml; do not edit directly. -->
+
+{% block repository_introduction -%}
+# {{ title }}
+
+{{ summary | trim }}
+{% endblock %}
+
+
+{% block repository_contents -%}
+## What is it?
+
+This repository contains the training material for "{{ title }}":
+
+{% if materials is mapping -%}
+{% if materials.slides is defined -%}
+* [`{{ materials.slides }}`]({{ materials.slides }}): slide deck;
+{% endif -%}
+{% if materials.source_code is defined -%}
+* [`{{ materials.source_code }}`]({{ materials.source_code }}): examples and demonstrations;
+{% endif -%}
+{% if materials.exercises is defined -%}
+* [`{{ materials.exercises }}`]({{ materials.exercises }}): participant exercises;
+{% endif -%}
+{% if materials.environment is defined -%}
+* [`{{ materials.environment }}`]({{ materials.environment }}): software-environment definitions;
+{% endif -%}
+{% else -%}
+{% for material in materials -%}
+* [`{{ material.path }}`]({{ material.path }}): {{ material.kind | replace("-", " ") }};
+{% endfor -%}
+{% endif -%}
+* [`docs`](docs): public training website;
+* [`CONTRIBUTING.md`](CONTRIBUTING.md): contribution guidelines;
+* [`LICENSE`](LICENSE): {{ source.license }} licence information.
+{% endblock %}
+
+
+{% block repository_website -%}
+## Website
+
+The public
+[{{ title }} training website]({{ source.website_url }}) contains the
+participant-facing course description, schedule, prerequisites, and setup
+requirements.
+{% endblock %}
+
+
+{% block repository_contributing -%}
+## Contributing
+
+Contributions are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before
+opening an issue or pull request.
+{% endblock %}

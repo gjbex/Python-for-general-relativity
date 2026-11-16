@@ -1,0 +1,172 @@
+<!-- Generated from training.toml; do not edit directly. -->
+
+{% block introduction -%}
+{{ summary | trim }}
+{% endblock %}
+
+
+{% block learning_outcomes -%}
+## Learning outcomes
+
+When you complete this training you will be able to
+
+{% for outcome in learning_outcomes -%}
+* {{ outcome.statement if outcome is mapping else outcome }}
+{% endfor %}
+{% endblock %}
+
+
+{% block schedule -%}
+## Schedule
+
+{% if delivery.duration_kind is defined and delivery.duration_kind == "minimum" -%}
+Minimum duration: {{ delivery.duration_minutes | duration }}.
+{% else -%}
+Total duration: {{ delivery.duration_minutes | duration }}{% if delivery.session_count > 1 %}, split over {{ delivery.session_count }} sessions{% endif %}.
+{% endif %}
+{% if delivery.description is defined %}
+
+{{ delivery.description | trim }}
+{% endif %}
+
+{% if sessions is defined and sessions %}
+{% for session in sessions %}
+### {{ session.title }}
+
+Total duration: {{ session.duration_minutes | duration }}
+
+| Subject | Duration |
+|---------|---------:|
+{% for item in session['items'] -%}
+| {{ item.subject }} | {{ item.duration_minutes | duration }} |
+{% endfor %}
+
+{% endfor %}
+{% elif delivery.schedule_complete is defined and not delivery.schedule_complete %}
+The detailed schedule has not yet been formalized in this metadata file.
+{% endif %}
+{% endblock %}
+
+
+{% block training_materials -%}
+## Training materials
+
+Training material is available in the [GitHub repository]({{ source.repository_url }}).
+
+The repository contains:
+
+{% if materials is mapping -%}
+{% if materials.slides is defined -%}
+* [`{{ materials.slides }}`](../{{ materials.slides }}): slide deck;
+{% endif -%}
+{% if materials.source_code is defined -%}
+* [`{{ materials.source_code }}`](../{{ materials.source_code }}): examples and demonstrations;
+{% endif -%}
+{% if materials.exercises is defined -%}
+* [`{{ materials.exercises }}`](../{{ materials.exercises }}): participant exercises;
+{% endif -%}
+{% if materials.environment is defined -%}
+* [`{{ materials.environment }}`](../{{ materials.environment }}): software-environment definitions.
+{% endif %}
+{% else -%}
+{% for material in materials -%}
+* [`{{ material.path }}`](../{{ material.path }}): {{ material.kind | replace("-", " ") }}{% if not loop.last %};{% else %}.{% endif %}
+{% endfor %}
+{% endif %}
+{% endblock %}
+
+
+{% block target_audience -%}
+## Target audience
+
+{{ audience.description | trim }}
+{% endblock %}
+
+
+{% block prerequisites -%}
+## Prerequisites
+
+{{ prerequisites.summary | trim }}
+
+{% if prerequisites.competencies %}
+More concretely, participants should already be comfortable with:
+
+{% for competency in prerequisites.competencies -%}
+* {{ competency | competency_label }};
+{% endfor %}
+{% endif %}
+
+{% if prerequisites.not_required is defined and prerequisites.not_required %}
+You do not need prior experience with:
+
+{% for topic in prerequisites.not_required %}
+* {{ topic }}{% if not loop.last %};{% else %}.{% endif %}{{ "\n" -}}
+{% endfor %}
+{% endif %}
+{% endblock %}
+
+
+{% block self_assessment -%}
+{% if self_assessment is defined %}
+### Quick self-assessment
+
+{{ self_assessment.introduction | trim }}
+
+{% for task in self_assessment.tasks -%}
+* {{ task }}
+{% endfor %}
+
+{% if self_assessment.recommendation_if_not_ready is defined %}
+{{ self_assessment.recommendation_if_not_ready | trim }}
+{% endif %}
+{% endif %}
+{% endblock %}
+
+
+{% block requirements -%}
+{% if requirements is defined %}
+### Software and access requirements
+
+To follow the hands-on material, participants need:
+
+{% for requirement in requirements.software -%}
+* {{ requirement }}
+{% endfor %}
+{% if requirements.optional is defined %}
+
+Optional:
+
+{% for requirement in requirements.optional -%}
+* {{ requirement }}
+{% endfor %}
+{% endif %}
+{% endif %}
+{% endblock %}
+
+
+{% block level -%}
+{% if level is defined %}
+## Level of the material
+
+For participants who already have the prerequisite background, the material is approximately:
+
+* Introductory: {{ level.introductory_percent }} %
+* Intermediate: {{ level.intermediate_percent }} %
+* Advanced: {{ level.advanced_percent }} %
+
+{% if level.description is defined %}
+{{ level.description | trim }}
+{% endif %}
+{% endif %}
+{% endblock %}
+
+
+{% block trainers -%}
+{% if trainers is defined %}
+## Trainer(s)
+
+{% for trainer in trainers -%}
+* {{ trainer.name }}{% if trainer.email is defined %} ([{{ trainer.email }}](mailto:{{ trainer.email }})){% endif %}
+{% endfor %}
+{% endif %}
+{% endblock %}
