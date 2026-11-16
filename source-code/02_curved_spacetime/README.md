@@ -1,0 +1,60 @@
+# Module 2: curved spacetime
+
+This module treats the Schwarzschild metric as a supplied physical model. It
+uses numerical quadrature, domain checks and three-dimensional visualization
+without attempting to derive Einstein's field equations.
+
+
+## Learning objectives
+
+After this module, you should be able to:
+
+- distinguish Schwarzschild coordinate radius from proper radial distance;
+- evaluate a model only on its valid coordinate domain;
+- compare numerical quadrature with an analytical reference;
+- interpret Flamm's paraboloid as an embedding of one spatial slice rather than
+  a picture of four-dimensional spacetime or a black hole's material surface.
+
+
+## Order
+
+1. `01_schwarzschild_time_and_distance.ipynb`
+2. `02_flamms_paraboloid.ipynb`
+3. [`../../hands-on/02_curved_spacetime/`](../../hands-on/02_curved_spacetime/)
+
+The notebooks use `schwarzschild.py`, whose numerical and analytical distance
+calculations are tested independently.
+
+
+## Run
+
+From the repository root:
+
+```bash
+pixi run lab
+```
+
+The notebooks work offline and create no persistent output files.
+
+
+## Conventions and limitations
+
+The Schwarzschild radius is $r_s=2GM/c^2$. Core calculations use radii in units
+of $r_s$ and the metric signature $(+,-,-,-)$. Static observers and
+Schwarzschild coordinates are meaningful only in the exterior region $r>r_s$
+for the examples used here.
+
+Flamm's paraboloid embeds the equatorial plane of a constant Schwarzschild-time
+slice. It does not include time, does not display the event horizon as a
+physical surface and is not a unique representation of curved spacetime.
+
+
+## Validation
+
+```bash
+pixi run test
+pixi run validate-notebooks
+```
+
+Expected notebook runtime is seconds. Participant completion times remain to be
+measured.

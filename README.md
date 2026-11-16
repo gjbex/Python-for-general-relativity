@@ -1,18 +1,29 @@
-# {{TRAINING_TITLE}}
+# Python for general relativity
 
-Training material for the "{{TRAINING_TITLE}}" session.
+Computational training material that uses special and general relativity to
+teach modelling, numerical approximation, verification and visualization with
+Python.
+
+The material is being developed for both self-paced learning and
+instructor-led sessions. The duration is intentionally not fixed yet; it will
+be determined after the complete learning path has been implemented and
+piloted.
 
 
 ## What is it?
 
-1. `source-code`: examples and demonstrations used in the training.
-1. `hands-on`: participant-facing exercises and starter files.
-1. `environment.yml`: portable conda environment description file, if used.
-1. `SETUP.md`: software setup and verification instructions.
-1. `docs`: classic GitHub Pages website for the training.
-1. `CONTRIBUTING.md`: how to contribute to this repository.
-1. `LICENSE`: license information for the material in this repository.
-1. `CODE_OF_CONDUCT.md`: participation rules for the training.
+1. [`docs/README.md`](docs/README.md): learning outcomes, audience,
+   prerequisites and curriculum status.
+2. [`source-code`](source-code): explanatory notebooks, demonstrations and
+   small reusable numerical routines.
+3. [`hands-on`](hands-on): participant exercises and separate reference
+   solutions.
+4. [`SETUP.md`](SETUP.md): installation and setup verification.
+5. [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md): module work packages,
+   validation gates and development sequence.
+6. [`python_for_general_relativity.md`](python_for_general_relativity.md): the
+   curriculum and repository design proposal on which the implementation is
+   based.
 
 
 ## Website
@@ -27,9 +38,24 @@ After creating the GitHub repository, configure Pages as follows:
 * Folder: `/docs`.
 
 
+## Current content
+
+Milestone 1 provides technically validated introductory material for:
+
+- module 1: special relativity, Lorentz transformations and numerical
+  invariants;
+- module 2: Schwarzschild time dilation, proper radial distance and Flamm's
+  paraboloid.
+
+Later modules remain part of the implementation plan and should not yet be
+described as available training material. The implemented modules still need
+independent domain review and representative learner pilots before release.
+
+
 ## Setup
 
-See [SETUP.md](SETUP.md) for installation and verification instructions.
+See [SETUP.md](SETUP.md) for the preferred Pixi setup, the Conda-compatible
+fallback and validation commands.
 
 
 ## Contributing

@@ -1,80 +1,99 @@
-# Environment Setup
+# Environment setup
 
-This document describes how to set up the software environment for the training
-material. It assumes that you have access to a Linux-style terminal and are
-comfortable running shell commands.
-
-
-## Required Software
-
-Install the following software before the training:
-
-* {{PRIMARY_LANGUAGE_OR_TOOLCHAIN}};
-* {{BUILD_OR_RUNTIME_TOOL}};
-* {{NOTEBOOK_OR_EDITOR_REQUIREMENT}};
-* Git, if you plan to clone the repository.
+Pixi is the authoritative environment manager for this repository. A
+Conda-compatible `environment.yml` is also supplied as a fallback, but it does
+not have a lockfile and therefore does not provide the same reproducibility.
 
 
-## Get The Repository
+## Required software
 
-Clone the repository with:
+Install one of:
+
+- [Pixi](https://pixi.sh/), recommended;
+- Mamba or another Conda-compatible environment manager.
+
+Git is useful when cloning the repository. No compiler, remote account or
+specialist relativity package is required for modules 1 and 2.
+
+
+## Get the repository
 
 ```bash
-git clone {{REPOSITORY_URL}}
-cd {{REPOSITORY_NAME}}
+git clone https://github.com/gjbex/Python-for-general-relativity.git
+cd Python-for-general-relativity
 ```
 
 
-## Conda Environment
+## Pixi setup
 
-If this training uses `environment.yml`, create the environment with:
+Install the locked environment and run the setup check:
+
+```bash
+pixi install
+pixi run verify-setup
+```
+
+Start JupyterLab at the repository root:
+
+```bash
+pixi run lab
+```
+
+This keeps both `source-code/` and `hands-on/` visible in the file browser.
+
+
+## Mamba or Conda fallback
 
 ```bash
 mamba env create -f environment.yml
+mamba activate python_general_relativity
+python scripts/verify_setup.py
+jupyter lab
 ```
 
-Activate it with:
-
-```bash
-mamba activate {{CONDA_ENVIRONMENT_NAME}}
-```
-
-If `environment.yml` changes later, update the environment with:
+Update an existing environment with:
 
 ```bash
 mamba env update -f environment.yml --prune
 ```
 
+Pixi remains the source of truth when the two dependency declarations differ.
 
-## Verify The Setup
 
-Run a small example from the repository:
+## Verify the material
+
+Run the numerical unit tests:
 
 ```bash
-{{VERIFY_COMMAND}}
+pixi run test
 ```
 
-You should see output similar to:
+Execute the demonstration and solution notebooks from clean kernels without
+modifying their committed source:
+
+```bash
+pixi run validate-notebooks
+```
+
+The starter exercise notebooks are deliberately excluded because their tasks
+are incomplete by design.
+
+
+## Expected setup-check output
+
+The exact package versions depend on the lockfile, but the final line should be:
 
 ```text
-{{EXPECTED_OUTPUT}}
+setup verification passed
 ```
 
-
-## Remote Or HPC Access
-
-If the training uses an HPC system, cloud environment, GPU node, database, or
-other remote service, verify the following before the session:
-
-* you can log in;
-* you can transfer or clone files;
-* you can load the required modules or activate the required environment;
-* you can run a minimal test job or command;
-* you know how to access local web applications if port forwarding is needed.
+If imports succeed but a numerical check fails, do not ignore it: report the
+platform, Python version and package versions printed by the script.
 
 
-## Useful References
+## Current platform status
 
-* {{REFERENCE_1}}
-* {{REFERENCE_2}}
-* {{REFERENCE_3}}
+The initial Pixi lock and automated execution checks target Linux 64-bit. The
+NumPy/SciPy code is intended to be portable, but other platforms should not be
+advertised as validated until the complete setup, test and notebook commands
+have run there.

@@ -10,6 +10,19 @@ Examples:
 * rendering example outputs used in the training.
 
 
+## Setup verification
+
+`verify_setup.py` reports the relevant package versions and checks a known
+Lorentz factor. Run it through the locked environment:
+
+```bash
+pixi run verify-setup
+```
+
+Notebook execution is handled separately by `validation/run_notebooks.py` via
+`pixi run validate-notebooks`.
+
+
 ## Placeholder Replacement
 
 Use `fill_placeholders.py` to replace double-brace placeholder values after

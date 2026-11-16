@@ -1,0 +1,23 @@
+[workspace]
+name = "python-for-general-relativity"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tasks]
+lab = "jupyter lab"
+verify-setup = "python scripts/verify_setup.py"
+test = "pytest -q"
+validate-notebooks = "python validation/run_notebooks.py"
+
+[dependencies]
+python = ">=3.11,<3.13"
+jupyterlab = "*"
+ipywidgets = "*"
+nbclient = "*"
+nbformat = "*"
+numpy = "*"
+scipy = "*"
+matplotlib = "*"
+sympy = "*"
+h5py = "*"
+pytest = "*"

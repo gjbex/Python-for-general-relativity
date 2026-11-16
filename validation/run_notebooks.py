@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Execute core notebooks in memory without rewriting their source files."""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+import nbformat
+from nbclient import NotebookClient
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_NOTEBOOKS = [
+    "source-code/01_special_relativity/01_relativistic_kinematics.ipynb",
+    "source-code/01_special_relativity/02_lorentz_transformations.ipynb",
+    "source-code/01_special_relativity/03_minkowski_diagrams.ipynb",
+    "source-code/02_curved_spacetime/01_schwarzschild_time_and_distance.ipynb",
+    "source-code/02_curved_spacetime/02_flamms_paraboloid.ipynb",
+    "hands-on/01_special_relativity/solutions/interval_invariance_solution.ipynb",
+    "hands-on/02_curved_spacetime/solutions/proper_distance_solution.ipynb",
+]
+
+
+def execute_one(path: Path) -> None:
+    with path.open(encoding="utf-8") as handle:
+        notebook = nbformat.read(handle, as_version=4)
+    client = NotebookClient(
+        notebook,
+        timeout=60,
+        kernel_name="python3",
+        resources={"metadata": {"path": str(path.parent)}},
+    )
+    client.execute()
+
+
+def run_parent(notebooks: list[str], total_timeout: int) -> int:
+    failures = 0
+    for relative_path in notebooks:
+        path = (REPOSITORY_ROOT / relative_path).resolve()
+        if not path.is_relative_to(REPOSITORY_ROOT) or not path.is_file():
+            print(f"FAIL {relative_path}: notebook does not exist", file=sys.stderr)
+            failures += 1
+            continue
+        command = [sys.executable, __file__, "--execute-one", str(path)]
+        try:
+            result = subprocess.run(
+                command,
+                cwd=REPOSITORY_ROOT,
+                check=False,
+                timeout=total_timeout,
+                text=True,
+                capture_output=True,
+            )
+        except subprocess.TimeoutExpired:
+            print(f"FAIL {relative_path}: exceeded {total_timeout} seconds")
+            failures += 1
+            continue
+        if result.returncode == 0:
+            print(f"PASS {relative_path}")
+        else:
+            print(f"FAIL {relative_path}")
+            print(result.stdout, end="")
+            print(result.stderr, end="", file=sys.stderr)
+            failures += 1
+    return failures
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("notebooks", nargs="*", default=DEFAULT_NOTEBOOKS)
+    parser.add_argument("--total-timeout", type=int, default=180)
+    parser.add_argument("--execute-one", type=Path, help=argparse.SUPPRESS)
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    if args.execute_one is not None:
+        execute_one(args.execute_one)
+        return 0
+    failures = run_parent(args.notebooks, args.total_timeout)
+    print(f"{len(args.notebooks) - failures}/{len(args.notebooks)} notebooks passed")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

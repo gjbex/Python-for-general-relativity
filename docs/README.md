@@ -1,119 +1,132 @@
-{{TRAINING_SHORT_DESCRIPTION}}
+# Python for general relativity
 
-This training introduces {{TRAINING_TOPIC}} and focuses on practical workflows,
-examples, and tradeoffs that participants can apply after the session.
+This training uses physically meaningful examples from relativity to develop
+transferable scientific-computing skills in Python. It is not a first course in
+general relativity and does not attempt research-grade gravitational-wave data
+analysis.
+
+The same notebooks support self-paced learning and instructor-led sessions.
+The complete duration has deliberately not been set. It will be determined
+after all core modules are finished and both delivery modes have been piloted.
 
 
 ## Learning outcomes
 
-When you complete this training you will be able to
+After completing the relevant modules, you will be able to:
 
-* {{LEARNING_OUTCOME_1}};
-* {{LEARNING_OUTCOME_2}};
-* {{LEARNING_OUTCOME_3}};
-* {{LEARNING_OUTCOME_4}}.
+- translate supplied relativistic models into vectorized NumPy calculations;
+- apply numerical quadrature, root finding and ODE integration while checking
+  domains, residuals, invariants and convergence;
+- create visualizations that expose physical behaviour without confusing a
+  coordinate representation with a directly observed quantity;
+- generate and sample simplified gravitational-wave signals;
+- explain the roles of noise spectra, whitening and matched filtering in a
+  pedagogical detection pipeline;
+- identify where a numerical implementation is inaccurate and where the
+  underlying physical model is inadequate.
 
 
 ## Schedule
 
-Total duration: {{TRAINING_DURATION}}.
+No fixed schedule is published during development. The intended module order
+is:
 
-  | Subject                     | Duration |
-  |-----------------------------|----------|
-  | introduction and motivation |  5 min.  |
-  | {{SCHEDULE_TOPIC_1}}        | {{TIME}} |
-  | {{SCHEDULE_TOPIC_2}}        | {{TIME}} |
-  | coffee break                | 10 min.  |
-  | {{SCHEDULE_TOPIC_3}}        | {{TIME}} |
-  | hands-on session            | {{TIME}} |
-  | wrap up                     | 10 min.  |
+1. special relativity;
+2. curved spacetime;
+3. geodesics and relativistic orbits;
+4. photon trajectories and gravitational lensing;
+5. gravitational waves;
+6. gravitational-wave detection;
+7. a synthetic and, optionally, observational capstone.
+
+Modules 1 and 2 are implemented and pass automated numerical and notebook
+checks, but still require independent domain review and participant pilots.
+Later modules are planned but are not yet participant-ready. A future
+instructor-led schedule will include setup, questions, exercises, solution
+discussion, breaks and contingency rather than reporting only presentation
+time.
 
 
 ## Training materials
 
-Slides are available in the
- [GitHub repository]({{REPOSITORY_URL}}),
-as well as example code and hands-on material.
+- [`source-code/`](https://github.com/gjbex/Python-for-general-relativity/tree/main/source-code)
+  contains explanatory notebooks and the numerical routines they demonstrate.
+- [`hands-on/`](https://github.com/gjbex/Python-for-general-relativity/tree/main/hands-on)
+  contains starter exercises and complete reference solutions in separate
+  directories.
+- [`SETUP.md`](https://github.com/gjbex/Python-for-general-relativity/blob/main/SETUP.md)
+  describes installation and verification.
+- [`docs/conventions.md`](conventions.md) records the notation and notebook
+  conventions used by the implemented modules.
 
-The repository contains:
-
-* `{{SLIDE_DECK_FILE}}`: main slide deck;
-* `source-code`: examples and demonstrations;
-* `hands-on`: participant exercises, if used;
-* `SETUP.md`: setup and verification instructions.
+For self-paced use, follow each module README and complete its exercise before
+reading the solution. In an instructor-led session, the instructor may select
+notebooks and group the exercises into a contiguous hands-on block; the
+notebooks remain the persistent reference after the session.
 
 
 ## Target audience
 
-This training is for you if {{TARGET_AUDIENCE_DESCRIPTION}}.
+The training is intended for physicists, mathematicians, astronomers and other
+researchers who want to develop scientific-computing skills through relativity
+and gravitational-wave examples. Prior study of differential geometry is not
+required for the introductory modules.
 
 
 ## Prerequisites
 
-You will need experience with {{PREREQUISITE_BACKGROUND}}. This is not a
-training that starts from scratch.
+Required prerequisites are:
 
-If you plan to use the material in a Linux or HPC environment, you should be
-familiar with those environments as well.
+- basic Python: variables, functions, imports, arrays or lists, conditionals
+  and loops;
+- elementary calculus and linear algebra;
+- the ability to run a Jupyter notebook and read a short Python function.
 
-More concretely, participants should already be comfortable with the following:
-
-* variables, expressions, control flow, and writing functions in a relevant
-  programming language;
-* basic data structures such as arrays/lists, maps/dictionaries, or sets;
-* reading short programs and understanding how data flows through them;
-* basic problem decomposition into helper functions or modules;
-* compiling or running programs from the command line at a basic level;
-* working in a shell environment well enough to edit files, run commands, and
-  inspect output.
-
-You do not need prior experience with {{TOPICS_TAUGHT_IN_TRAINING}}. Those are
-part of the training itself.
+Familiarity with mechanics and ordinary differential equations will be useful
+for later modules, but is not required for modules 1 and 2. General relativity,
+tensor calculus and gravitational-wave data-analysis packages are not assumed.
 
 
 ### Quick self-assessment
 
-If you can do most of the tasks below, you are likely ready for this training.
+You are ready for modules 1 and 2 if you can do most of the following without
+needing an introduction to the Python syntax itself:
 
-* write a function that computes the average of a list of numbers;
-* loop over a collection and compute a derived result such as a sum or count;
-* use `if`/`else` or a `switch`-like construct to classify values into cases;
-* split a program into a few helper functions or files;
-* read data from a text file and print a simple summary;
-* read a short program and explain what it does;
-* compile or run a small program from the command line;
-* make a small change to an existing program and run it again.
+- create a NumPy array and apply a mathematical function to all its elements;
+- write and call a function with one or two arguments;
+- interpret a two-dimensional matrix-vector product;
+- plot one array against another;
+- explain the difference between a computational result and a check that the
+  result is credible.
 
-If several of these items still feel difficult, the training will probably move
-too fast. In that case, it is better to first take a short introductory course
-or refresh the basics.
+If the NumPy-specific items are unfamiliar but basic Python is comfortable,
+the notebooks provide enough explanation to proceed slowly in self-paced mode.
+An introductory NumPy course remains a more efficient prerequisite for a fast
+instructor-led session.
 
 
 ### Software and access requirements
 
-To follow hands-on, you need a computer with {{SOFTWARE_REQUIREMENTS}}.
+You need a laptop or desktop on which you can create the documented Python
+environment and run JupyterLab. The initial locked Pixi environment is
+validated on Linux. The Conda-compatible environment is provided for other
+platforms but has not yet received the same clean-environment validation.
 
-If the training uses the provided conda environment, create it from the
-top-level `environment.yml` file. See `SETUP.md` for installation and
-verification commands.
-
-If examples require remote, HPC, cloud, GPU, database, or service access, make
-sure you can authenticate and run a minimal test before the session.
+Modules 1 and 2 work offline after installation. They require no account,
+remote service, GPU or observational data download.
 
 
 ## Level of the Material
 
-For participants who already have the prerequisite background, the material in
-this training is approximately
-
-* Introductory: {{INTRODUCTORY_PERCENTAGE}} %
-* Intermediate: {{INTERMEDIATE_PERCENTAGE}} %
-* Advanced: {{ADVANCED_PERCENTAGE}} %
-
-These percentages describe the level of the training topics covered, not the
-participants' general programming background.
+Modules 1 and 2 are introductory to intermediate scientific Python applied to
+relativity. Later planned modules progress to intermediate numerical methods
+and signal processing. Optional tensor algebra, ray tracing and observational
+data analysis will be advanced extensions rather than hidden prerequisites.
 
 
 ## Trainer(s)
 
-  * {{TRAINER_NAME}} ([{{TRAINER_EMAIL}}](mailto:{{TRAINER_EMAIL}}))
+- Geert Jan Bex
+
+Domain reviewers for relativity and gravitational-wave data analysis still
+need to be appointed before the corresponding material is released.

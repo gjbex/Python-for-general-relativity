@@ -1,21 +1,25 @@
 # Hands-on exercises
 
-Participant-facing exercises and starter material.
+Participant exercises for the implemented modules.
 
 
-## What is it?
+## How to use them
 
-Each exercise should include:
+1. Complete the starter notebook in the module directory.
+2. Use the staged hints only when needed.
+3. Check your result against the stated numerical and interpretive success
+   criteria.
+4. Read the notebook under `solutions/` after making a serious attempt.
 
-* a short goal;
-* starter files or clear instructions for creating them;
-* concrete tasks;
-* commands to run;
-* expected output or checks;
-* optional extension tasks for faster participants.
+The solution is not merely finished code: it explains the numerical choices,
+checks and physical limitations. In instructor-led delivery, these exercises
+can be grouped into a contiguous hands-on block. In self-paced delivery, each
+exercise is the completion check for its module.
 
 
-## Solutions
+## Implemented exercises
 
-If reference solutions are included, keep them clearly separated from starter
-files, for example in a `solutions/` subdirectory.
+- [`01_special_relativity/`](01_special_relativity/): diagnose loss of
+  interval invariance at high Lorentz factors.
+- [`02_curved_spacetime/`](02_curved_spacetime/): compare coordinate and proper
+  radial distance near the Schwarzschild radius.

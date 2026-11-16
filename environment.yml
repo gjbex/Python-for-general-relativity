@@ -1,6 +1,15 @@
-name: "{{CONDA_ENVIRONMENT_NAME}}"
+name: python_general_relativity
 channels:
   - conda-forge
 dependencies:
-  - python
+  - python >=3.11,<3.13
   - jupyterlab
+  - ipywidgets
+  - nbclient
+  - nbformat
+  - numpy
+  - scipy
+  - matplotlib
+  - sympy
+  - h5py
+  - pytest

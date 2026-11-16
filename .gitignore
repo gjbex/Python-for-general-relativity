@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .ipynb_checkpoints/
 
 # Environments
@@ -8,6 +9,7 @@ __pycache__/
 venv/
 env/
 .env
+.pixi/
 
 # Build directories
 build/
@@ -21,6 +23,10 @@ dist/
 
 # Jupyter
 .jupyter/
+
+# Downloaded observational data and caches
+data-cache/
+downloads/
 
 # Generated outputs
 output/

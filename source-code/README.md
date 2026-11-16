@@ -1,21 +1,39 @@
 # Source code
 
-Examples and demonstrations for the training material.
+Explanatory notebooks and small numerical routines for the training.
 
 
-## What is it?
+## Implemented modules
 
-Organize examples by topic, session, or framework. Each nontrivial subdirectory
-should include its own `README.md` with:
+1. [`01_special_relativity/`](01_special_relativity/): relativistic
+   kinematics, Lorentz transformations, invariants and Minkowski diagrams.
+2. [`02_curved_spacetime/`](02_curved_spacetime/): Schwarzschild time
+   dilation, proper radial distance and Flamm's paraboloid.
 
-* what the example demonstrates;
-* required input files or data;
-* commands to run or build it;
-* expected output or behavior;
-* known platform or dependency assumptions.
+The remaining modules in `IMPLEMENTATION_PLAN.md` have not yet been
+implemented. Modules 1 and 2 pass automated checks but still need independent
+domain review and participant pilots before release.
+
+
+## Running the notebooks
+
+From the repository root:
+
+```bash
+pixi run lab
+```
+
+Follow each module's README for its notebook order, prerequisites and expected
+behaviour.
 
 
 ## Conventions
 
-Keep examples small enough to run during the session. Avoid committing generated
-outputs unless they are part of the teaching material.
+The notebooks are tutorials: their explanations must be sufficient for
+self-paced use and their executable sections must remain usable in an
+instructor-led session. Reusable or scientifically testable computations live
+in short module-local Python files rather than being available only as hidden
+notebook state.
+
+Committed notebooks contain no generated outputs. Validation executes an
+in-memory copy and does not rewrite the source.

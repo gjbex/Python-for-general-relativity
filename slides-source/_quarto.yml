@@ -1,5 +1,5 @@
 project:
-  title: "{{TRAINING_TITLE}}"
+  title: "Python for general relativity"
   output-dir: "../docs/slides"
 
 format:
