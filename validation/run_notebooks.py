@@ -28,6 +28,10 @@ DEFAULT_NOTEBOOKS = [
     "source-code/04_gravitational_lensing/01_photon_trajectories.ipynb",
     "source-code/04_gravitational_lensing/02_critical_impact_parameter.ipynb",
     "hands-on/04_gravitational_lensing/solutions/critical_impact_parameter_solution.ipynb",
+    "source-code/05_gravitational_waves/01_polarizations.ipynb",
+    "source-code/05_gravitational_waves/02_inspiral_chirp.ipynb",
+    "source-code/05_gravitational_waves/03_sampling_and_fft.ipynb",
+    "hands-on/05_gravitational_waves/solutions/chirp_mass_and_sampling_solution.ipynb",
 ]
 
 

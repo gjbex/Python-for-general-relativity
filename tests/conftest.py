@@ -52,3 +52,11 @@ def photon_orbits() -> ModuleType:
         "source-code/04_gravitational_lensing/photon_orbits.py",
         "photon_orbits",
     )
+
+
+@pytest.fixture(scope="session")
+def waveforms() -> ModuleType:
+    return load_module(
+        "source-code/05_gravitational_waves/waveforms.py",
+        "waveforms",
+    )

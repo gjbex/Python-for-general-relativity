@@ -13,9 +13,11 @@ Explanatory notebooks and small numerical routines for the training.
    event-based perihelion precession, convergence and circular-orbit stability.
 4. [`04_gravitational_lensing/`](04_gravitational_lensing/): photon capture,
    scattering and the critical impact parameter.
+5. [`05_gravitational_waves/`](05_gravitational_waves/): polarization tensors,
+   a leading-order inspiral chirp, sampling and Fourier analysis.
 
 The remaining modules in `IMPLEMENTATION_PLAN.md` have not yet been
-implemented. Modules 1--4 pass automated checks but still need independent
+implemented. Modules 1--5 pass automated checks but still need independent
 domain review and participant pilots before release.
 
 

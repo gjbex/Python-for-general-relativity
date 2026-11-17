@@ -27,3 +27,5 @@ exercise is the completion check for its module.
   weak-field approximation error in perihelion precession.
 - [`04_gravitational_lensing/`](04_gravitational_lensing/): resolve the photon
   capture threshold without discarding undetermined classifications.
+- [`05_gravitational_waves/`](05_gravitational_waves/): predict chirp-mass
+  scaling and diagnose an intentionally undersampled waveform.

@@ -1,6 +1,6 @@
 # Python for General Relativity implementation plan
 
-**Status:** milestones 0--2 technically implemented; review and pilot gates remain
+**Status:** milestones 0--3 technically implemented; review and pilot gates remain
 
 **Source:** `python_for_general_relativity.md`
 
@@ -38,6 +38,7 @@ that release.
 | Module 2 | Two explanatory notebooks, module-local quadrature and embedding routines, one reasoning-based starter exercise, complete solution and analytical cross-checks | Relativity-domain review, teaching review and representative self-paced/instructor-led pilots |
 | Module 3 | Three explanatory notebooks, dimensionless orbit routines, a convergence-and-diagnosis exercise, complete solution, Newtonian-limit checks, invariant checks and root/stability tests | Relativity-domain review, teaching review and representative self-paced/instructor-led pilots |
 | Module 4 | Two explanatory notebooks, event-classified photon routines, a guarded-threshold exercise, complete solution, first-integral checks and exact critical-value comparison | Relativity-domain review, teaching review and representative self-paced/instructor-led pilots |
+| Module 5 | Three explanatory notebooks, deterministic polarization and inspiral routines, a chirp-mass and undersampling exercise, complete solution, analytic/numerical consistency checks and FFT validation | Gravitational-wave domain review, teaching review and representative self-paced/instructor-led pilots |
 | Duration | Explicitly left open in participant documentation and templates | Determine only after the complete material exists and both delivery modes have been piloted |
 
 `training.toml` and fixed schedules are deliberately deferred because their
@@ -634,6 +635,6 @@ A module is complete only when all of the following are true:
 4. Revise the notebook and exercise contract from the pilot and review evidence.
 5. Validate the setup, tests and notebooks on one additional participant
    platform before advertising that platform.
-6. Review and pilot milestone 2 before starting waveform generation, so event,
-   tolerance and notation problems are not copied into later ODE and signal
-   material.
+6. Review and pilot modules 1--5 before starting synthetic detection material,
+   so event, tolerance, waveform-convention and sampling problems are not
+   copied into the matched-filtering workflow.

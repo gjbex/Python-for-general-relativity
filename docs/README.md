@@ -39,9 +39,9 @@ is:
 6. gravitational-wave detection;
 7. a synthetic and, optionally, observational capstone.
 
-Modules 1--4 are implemented and pass automated numerical and notebook checks,
-but still require independent domain review and participant pilots. Later
-modules are planned but are not yet participant-ready. A future instructor-led
+Modules 1--5 are implemented and pass automated numerical and notebook checks,
+but still require independent domain review and participant pilots. Modules 6
+and 7 are planned but are not yet participant-ready. A future instructor-led
 schedule will include setup, questions, exercises, solution discussion, breaks
 and contingency rather than reporting only presentation time.
 
@@ -108,6 +108,11 @@ second-order ODE as two first-order equations and interpret a root of a scalar
 function. The notebooks introduce SciPy's interfaces, but not the underlying
 calculus from scratch.
 
+Before module 5, you should also be comfortable with complex numbers, uniform
+sampling and the idea that a sinusoid has a frequency. The module introduces
+the FFT conventions it uses; prior signal-processing coursework is not
+required.
+
 
 ### Software and access requirements
 
@@ -116,7 +121,7 @@ environment and run JupyterLab. The initial locked Pixi environment is
 validated on Linux. The Conda-compatible environment is provided for other
 platforms but has not yet received the same clean-environment validation.
 
-Modules 1--4 work offline after installation. They require no account, remote
+Modules 1--5 work offline after installation. They require no account, remote
 service, GPU or observational data download.
 
 
@@ -124,9 +129,9 @@ service, GPU or observational data download.
 
 Modules 1 and 2 are introductory to intermediate scientific Python applied to
 relativity. Modules 3 and 4 are intermediate numerical-methods material.
-Later planned modules progress to signal processing. Optional tensor algebra,
-ray tracing and observational data analysis will be advanced extensions rather
-than hidden prerequisites.
+Module 5 introduces intermediate signal processing through a simplified
+inspiral model. Optional tensor algebra, ray tracing and observational data
+analysis will be advanced extensions rather than hidden prerequisites.
 
 
 ## Trainer(s)

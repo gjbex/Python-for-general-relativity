@@ -40,7 +40,7 @@ After creating the GitHub repository, configure Pages as follows:
 
 ## Current content
 
-Milestones 1 and 2 provide technically validated material for:
+Milestones 1--3 provide technically validated material for:
 
 - module 1: special relativity, Lorentz transformations and numerical
   invariants;
@@ -48,9 +48,11 @@ Milestones 1 and 2 provide technically validated material for:
   paraboloid;
 - module 3: relativistic orbit integration, event-based perihelion precession,
   convergence and circular-orbit stability;
-- module 4: photon capture, scattering and the critical impact parameter.
+- module 4: photon capture, scattering and the critical impact parameter;
+- module 5: gravitational-wave polarizations, a leading-order inspiral chirp,
+  sampling and Fourier analysis.
 
-Later modules remain part of the implementation plan and should not yet be
+Modules 6 and 7 remain part of the implementation plan and should not yet be
 described as available training material. The implemented modules still need
 independent domain review and representative learner pilots before release.
 

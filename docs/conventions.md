@@ -26,6 +26,12 @@ alone.
   $B=bc^2/(GM)$. In these variables the horizon is at $u=1/2$, the photon
   sphere at $u=1/3$ and the exact capture threshold is
   $B_{\mathrm{crit}}=3\sqrt{3}$.
+- Module 5 uses gravitational-wave frequency $f$ in hertz, equal to twice the
+  orbital frequency for the dominant quadrupole harmonic. Component masses and
+  chirp mass $\mathcal{M}$ are expressed in solar masses, time in seconds and
+  distance in megaparsecs. A plane wave propagates in the positive $z$
+  direction with a transverse $(x,y)$ basis. The simplified waveform is
+  inspiral-only and is terminated at or below its stated ISCO cutoff.
 - Core numerical calculations are dimensionless. A notebook must make any
   conversion to SI or geometric units explicit.
 - Coordinate quantities, proper quantities and observer-dependent measurements
