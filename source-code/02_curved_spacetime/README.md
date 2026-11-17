@@ -1,8 +1,9 @@
 # Module 2: curved spacetime
 
 This module treats the Schwarzschild metric as a supplied physical model. It
-uses numerical quadrature, domain checks and three-dimensional visualization
-without attempting to derive Einstein's field equations.
+uses numerical quadrature, symbolic cross-checks, domain checks and
+three-dimensional visualization without attempting to derive Einstein's field
+equations.
 
 
 ## Learning objectives
@@ -11,7 +12,9 @@ After this module, you should be able to:
 
 - distinguish Schwarzschild coordinate radius from proper radial distance;
 - evaluate a model only on its valid coordinate domain;
-- compare numerical quadrature with an analytical reference;
+- derive an analytical reference and endpoint limit with SymPy;
+- compare numerical quadrature with that analytical reference;
+- distinguish an exact symbolic identity from its floating-point evaluation;
 - interpret Flamm's paraboloid as an embedding of one spatial slice rather than
   a picture of four-dimensional spacetime or a black hole's material surface.
 

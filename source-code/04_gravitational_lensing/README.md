@@ -21,6 +21,8 @@ After this module, you should be able to:
 - classify a simulated trajectory from physical terminal events;
 - preserve an explicit undetermined state when the integration interval is too
   short;
+- derive the photon sphere and exact critical impact parameter from a symbolic
+  double-root condition;
 - bracket the capture/scattering transition and quantify its numerical
   uncertainty;
 - distinguish the horizon, photon sphere, critical impact parameter and

@@ -21,8 +21,9 @@ After this module, you should be able to:
 - measure perihelion advance with direction-aware ODE events;
 - separate solver tolerance error from weak-field approximation error;
 - validate trajectories with a conserved first integral;
-- find circular-orbit roots, check their original-equation residuals and infer
-  stability from a local perturbation equation.
+- obtain exact circular-orbit references with SymPy, find the roots numerically,
+  check their original-equation residuals and infer stability from a local
+  perturbation equation.
 
 
 ## Order
