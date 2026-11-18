@@ -18,10 +18,12 @@ piloted.
    small reusable numerical routines.
 3. [`hands-on`](hands-on): participant exercises and separate reference
    solutions.
-4. [`SETUP.md`](SETUP.md): installation and setup verification.
-5. [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md): module work packages,
+4. [`docs/python-library-concepts.md`](docs/python-library-concepts.md):
+   notebook-by-notebook overview of the Python concepts being taught.
+5. [`SETUP.md`](SETUP.md): installation and setup verification.
+6. [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md): module work packages,
    validation gates and development sequence.
-6. [`python_for_general_relativity.md`](python_for_general_relativity.md): the
+7. [`python_for_general_relativity.md`](python_for_general_relativity.md): the
    curriculum and repository design proposal on which the implementation is
    based.
 
@@ -40,7 +42,12 @@ After creating the GitHub repository, configure Pages as follows:
 
 ## Current content
 
-Milestones 1--3 provide technically validated material for:
+Technical material through milestone 5 is implemented and passes the repository's
+technical checks. This does not mean that the milestones or training are
+complete: external domain review, teaching review and representative pilots are
+deliberately deferred until the complete training can be assessed together.
+
+The available material covers:
 
 - module 1: special relativity, Lorentz transformations and numerical
   invariants;
@@ -50,11 +57,18 @@ Milestones 1--3 provide technically validated material for:
   convergence and circular-orbit stability;
 - module 4: photon capture, scattering and the critical impact parameter;
 - module 5: gravitational-wave polarizations, a leading-order inspiral chirp,
-  sampling and Fourier analysis.
+  sampling and Fourier analysis;
+- module 6: synthetic noise, PSD estimation, whitening, matched filtering and
+  HDF5 data;
+- capstone stage A: an offline synthetic template-bank recovery;
+- optional milestone 5 extension: checksummed GW150914 data, a two-detector
+  observational workflow and focused Astropy, EinsteinPy, GWpy and PyCBC
+  comparisons in isolated environments.
 
-Modules 6 and 7 remain part of the implementation plan and should not yet be
-described as available training material. The implemented modules still need
-independent domain review and representative learner pilots before release.
+Bilby parameter inference remains deliberately deferred because a defensible
+extension needs explicit prior, likelihood and sampler-validation material.
+The observational path is technically runnable but is not release-ready until
+it has received independent gravitational-wave data-analysis review.
 
 
 ## Setup

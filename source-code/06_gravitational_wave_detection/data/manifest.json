@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "file": "synthetic_detector.h5",
+  "sha256": "23556acc017ca76cc47b4e41f9791a9eb42d12f11d41af871a76d56f159e0b8b",
+  "origin": "generated locally; no external data",
+  "generator": "../generate_fixture.py",
+  "sample_rate_hz": 512.0,
+  "data_duration_s": 8.0,
+  "reference_duration_s": 64.0,
+  "units": "dimensionless strain",
+  "noise_seed": 20261117,
+  "reference_noise_seed": 20261118,
+  "noise_model": "toy_detector_psd; stationary Gaussian realization",
+  "injection": {
+    "time_s": 3.25,
+    "target_optimal_snr": 12.0,
+    "mass_1_solar": 15.0,
+    "mass_2_solar": 15.0,
+    "start_frequency_hz": 30.0,
+    "end_frequency_hz": 120.0,
+    "waveform_model": "leading-order inspiral-only h_plus"
+  }
+}

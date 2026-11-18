@@ -32,6 +32,10 @@ alone.
   distance in megaparsecs. A plane wave propagates in the positive $z$
   direction with a transverse $(x,y)$ basis. The simplified waveform is
   inspiral-only and is terminated at or below its stated ISCO cutoff.
+- Module 6 uses one-sided PSDs $S_n(f)$ in strain squared per hertz. Whitening
+  targets unit variance away from tapered edges. Matched-filter lag is the
+  template start time, and SNR is never described as false-alarm probability or
+  detection significance.
 - Core numerical calculations are dimensionless. A notebook must make any
   conversion to SI or geometric units explicit.
 - Coordinate quantities, proper quantities and observer-dependent measurements

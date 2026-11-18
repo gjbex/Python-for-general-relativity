@@ -22,3 +22,14 @@ limit by default. To execute selected notebooks or change the total limit, run:
 ```bash
 pixi run python validation/run_notebooks.py --total-timeout 300 path/to/notebook.ipynb
 ```
+
+The downloaded-data notebook and specialist comparisons are excluded from the
+offline default. Validate them explicitly after following `SETUP.md`:
+
+```bash
+pixi run validate-observational
+pixi run -e astropy validate-astropy
+pixi run -e einsteinpy validate-einsteinpy
+pixi run -e gwpy validate-gwpy
+pixi run -e pycbc validate-pycbc
+```

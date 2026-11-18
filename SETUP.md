@@ -79,6 +79,47 @@ The starter exercise notebooks are deliberately excluded because their tasks
 are incomplete by design.
 
 
+## Optional milestone 5 environments
+
+The core environment remains the default. Install or run each specialist
+comparison independently so one large domain stack does not become a hidden
+requirement:
+
+```bash
+pixi run -e astropy validate-astropy
+pixi run -e einsteinpy validate-einsteinpy
+pixi run -e gwpy validate-gwpy
+pixi run -e pycbc validate-pycbc
+```
+
+The Bilby environment is locked for compatibility checking but no inference
+notebook is included in the current training:
+
+```bash
+pixi run -e bilby python -c "import bilby; print(bilby.__version__)"
+```
+
+The Conda fallback covers only the core. Participants using optional material
+should use Pixi so that the specialist environments match the lockfile.
+
+
+## Optional GW150914 data
+
+Download and verify the two small GWOSC strain records and supplied
+numerical-relativity waveform, then execute the observational notebook:
+
+```bash
+pixi run download-gw150914
+pixi run validate-observational
+```
+
+The downloader stores the files in the Git-ignored
+`downloads/gw150914/` directory. It checks the GWOSC-published MD5 values for
+the strain records and locally recorded MD5/SHA-256 identities for all files;
+the manifest labels each checksum's origin. This network-dependent path is
+never part of core notebook validation.
+
+
 ## Expected setup-check output
 
 The exact package versions depend on the lockfile, but the final line should be:

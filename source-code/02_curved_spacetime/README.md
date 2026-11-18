@@ -28,6 +28,20 @@ After this module, you should be able to:
 The notebooks use `schwarzschild.py`, whose numerical and analytical distance
 calculations are tested independently.
 
+After the core module, two independent optional comparisons are available:
+
+- `03_astropy_units.ipynb` uses quantity-aware constants and conversions at the
+  boundary of the dimensionless calculation;
+- `04_einsteinpy_christoffel.ipynb` cross-checks one Schwarzschild connection
+  coefficient without introducing a second tensor-calculus path.
+
+Run them in their isolated environments:
+
+```bash
+pixi run -e astropy validate-astropy
+pixi run -e einsteinpy validate-einsteinpy
+```
+
 
 ## Run
 

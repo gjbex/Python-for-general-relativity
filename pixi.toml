@@ -8,6 +8,8 @@ lab = "jupyter lab"
 verify-setup = "python scripts/verify_setup.py"
 test = "pytest -q"
 validate-notebooks = "python validation/run_notebooks.py"
+download-gw150914 = "python source-code/06_gravitational_wave_detection/download_gw150914.py"
+validate-observational = "python validation/run_notebooks.py source-code/06_gravitational_wave_detection/05_gw150914_observational.ipynb"
 
 [dependencies]
 python = ">=3.11,<3.13"
@@ -21,3 +23,37 @@ matplotlib = "*"
 sympy = "*"
 h5py = "*"
 pytest = "*"
+
+[feature.astropy.dependencies]
+astropy = ">=8,<9"
+
+[feature.astropy.tasks]
+validate-astropy = "python validation/run_notebooks.py source-code/02_curved_spacetime/03_astropy_units.ipynb"
+
+[feature.einsteinpy.dependencies]
+einsteinpy = ">=0.3.1,<0.4"
+
+[feature.einsteinpy.tasks]
+validate-einsteinpy = "python validation/run_notebooks.py source-code/02_curved_spacetime/04_einsteinpy_christoffel.ipynb"
+
+[feature.gwpy.dependencies]
+gwpy = ">=4.1,<5"
+
+[feature.gwpy.tasks]
+validate-gwpy = "python validation/run_notebooks.py source-code/06_gravitational_wave_detection/06_gwpy_timeseries.ipynb"
+
+[feature.pycbc.dependencies]
+pycbc = ">=2.10,<3"
+
+[feature.pycbc.tasks]
+validate-pycbc = "python validation/run_notebooks.py source-code/06_gravitational_wave_detection/07_pycbc_imr_waveform.ipynb"
+
+[feature.bilby.dependencies]
+bilby = ">=2.8,<3"
+
+[environments]
+astropy = { features = ["astropy"] }
+einsteinpy = { features = ["einsteinpy"] }
+gwpy = { features = ["gwpy"] }
+pycbc = { features = ["pycbc"] }
+bilby = { features = ["bilby"] }

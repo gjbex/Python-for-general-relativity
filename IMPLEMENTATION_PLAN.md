@@ -1,6 +1,7 @@
 # Python for General Relativity implementation plan
 
-**Status:** milestones 0--3 technically implemented; review and pilot gates remain
+**Status:** technical material implemented through milestone 5; external
+review, participant pilots and release-candidate gates remain open
 
 **Source:** `python_for_general_relativity.md`
 
@@ -39,6 +40,9 @@ that release.
 | Module 3 | Three explanatory notebooks, dimensionless orbit routines, a convergence-and-diagnosis exercise, complete solution, Newtonian-limit checks, invariant checks and root/stability tests | Relativity-domain review, teaching review and representative self-paced/instructor-led pilots |
 | Module 4 | Two explanatory notebooks, event-classified photon routines, a guarded-threshold exercise, complete solution, first-integral checks and exact critical-value comparison | Relativity-domain review, teaching review and representative self-paced/instructor-led pilots |
 | Module 5 | Three explanatory notebooks, deterministic polarization and inspiral routines, a chirp-mass and undersampling exercise, complete solution, analytic/numerical consistency checks and FFT validation | Gravitational-wave domain review, teaching review and representative self-paced/instructor-led pilots |
+| Module 6 | Four explanatory notebooks, one-sided PSD and matched-filter routines, a documented offline HDF5 fixture, a recovery exercise, complete solution and normalization tests | Gravitational-wave data-analysis review, teaching review and representative self-paced/instructor-led pilots |
+| Capstone stage A | Synthetic equal-mass template-bank starter and complete solution with predeclared recovery tolerances | Whole-course external review and timed pilots after the remaining material is assembled |
+| Milestone 5 observational extension | Checksummed GW150914 downloader and manifest, observational HDF5/PSD/correlation notebook, locked optional environments, recorded compatibility spikes and focused Astropy, EinsteinPy, GWpy and PyCBC comparisons | Gravitational-wave data-analysis review, teaching review, a second supported platform and participant pilots; Bilby inference remains deliberately deferred |
 | Duration | Explicitly left open in participant documentation and templates | Determine only after the complete material exists and both delivery modes have been piloted |
 
 `training.toml` and fixed schedules are deliberately deferred because their
@@ -57,7 +61,7 @@ and are expensive to change after notebooks and exercises proliferate.
 | Notebook source | Commit ordinary `.ipynb` files initially | This matches Scientific Python. Adding Jupytext now creates another authoring and validation path without demonstrated benefit. Reconsider after the first three notebooks. |
 | Environment | A locked Pixi core environment, with a generated or manually maintained `environment.yml` fallback if required | Pixi supports reproducible features; the fallback lowers the entry barrier for participants already using Conda. |
 | Core dependencies | Python, NumPy, SciPy, Matplotlib, SymPy, JupyterLab, ipywidgets, h5py and pytest | The core should run without specialist relativity or gravitational-wave packages. |
-| Specialist dependencies | Add Astropy/GWpy only after a compatibility spike; isolate PyCBC and Bilby in optional environments | Large specialist stacks increase solve time, platform risk and maintenance burden. Bilby is not required for the first release. |
+| Specialist dependencies | Treat Astropy, EinsteinPy, GWpy, PyCBC and Bilby as optional; admit each only after an isolated compatibility spike | These packages can connect the transparent implementations to research practice, but their platform constraints, solve time and API churn must not destabilize the core. Bilby is not required for the first release. |
 | Units | Dimensionless variables in numerical kernels; explicit conversion cells for SI or geometric units | This keeps algorithms readable while making unit conventions visible and testable. |
 | Metric convention | State the metric signature and coordinate convention in every affected notebook | Sign and coordinate conventions are a common source of silent disagreement. |
 | License and data policy | Decide before publishing or downloading observational data | Code, prose, figures and detector data can have different provenance and reuse requirements. |
@@ -372,10 +376,12 @@ pipelines.
 - make clear that a high pedagogical SNR is not a false-alarm probability or a
   detection claim.
 
-**Optional:** an Astropy/GWpy notebook using a small curated data segment. PyCBC
-comparison can follow after the standard-library implementation is understood.
-Bayesian inference with Bilby is a later advanced module and should not block
-the standalone core course.
+**Optional:** a GWpy notebook using a small curated data segment and a PyCBC
+comparison after the NumPy/SciPy implementation is understood. Bayesian
+inference with Bilby is a later advanced module and should not block the
+standalone core course. Astropy and EinsteinPy comparisons belong with the
+earlier modules whose units, symbolic calculations or geodesics they extend,
+not in this detection module.
 
 **Exit criterion:** a participant can explain the role of the PSD, recover a
 known injection and identify at least two reasons why the exercise is not a
@@ -454,10 +460,48 @@ solution.
 
 ### Optional dependency spike
 
-In a disposable branch or isolated change, test Astropy, GWpy, PyCBC and Bilby
-separately for solver success, importability, platform availability, download
-size and a minimal representative operation. Record the result. Do not add all
-packages merely because they appear in the curriculum proposal.
+In a disposable branch or isolated change, test Astropy, EinsteinPy, GWpy,
+PyCBC and Bilby separately for solver success, importability, platform
+availability, download size and a minimal representative operation. Record the
+result. Do not add all packages merely because they appear in the curriculum
+proposal.
+
+### Optional specialist-library comparison track
+
+Retain the explicit NumPy/SciPy/SymPy implementation as the teaching baseline.
+A specialist comparison should start from a result participants have already
+computed, show what the domain library adds, and compare conventions, units and
+numerical results. It must not become a second mandatory learning path or an
+API survey.
+
+| Library | Proposed comparison | Placement and boundary |
+| --- | --- | --- |
+| Astropy | Replace manual constants and unit conversions with quantity-aware calculations; demonstrate an incompatible-unit failure | Modules 2 or 5, after the explicit SI/geometric-unit conversion. Do not hide the dimensionless numerical kernel behind quantities. |
+| EinsteinPy | Reproduce one selected symbolic tensor or geodesic result and compare it with the existing implementation | Modules 2--4, after the underlying calculation is visible. Limit the notebook to one validation question rather than introducing a second general-relativity formalism. |
+| GWpy | Read and inspect the local fixture, then extend the same workflow to a documented GWOSC data segment | Module 6 or capstone stage B. The core remains offline; network retrieval and changing remote services stay optional. |
+| PyCBC | Generate an appropriate inspiral-merger-ringdown waveform and compare matched-filter conventions and recovery with the pedagogical implementation | Module 6 or capstone stage B. This comparison addresses a known limitation of the leading-order inspiral model, but use of PyCBC alone is not evidence that the analysis is scientifically complete. |
+| Bilby | Formulate a small parameter-inference extension with explicit priors, likelihood assumptions and posterior diagnostics | A later advanced capstone extension only. Defer it unless the detection path, dependency spike and available participant time justify the added statistical and computational load. |
+
+Apply these rules to every comparison:
+
+1. keep it in a separately selectable optional environment or feature, with no
+   installation cells in notebooks;
+2. state the computational question and the pre-existing core reference result
+   before introducing the package;
+3. record the package result, unit or convention differences, a numerical
+   acceptance criterion and limitations;
+4. keep the core path executable without the package, a network connection or
+   knowledge introduced only in the comparison;
+5. validate the optional environment on every advertised platform and record
+   solve time, import success, data volume and representative runtime;
+6. require relativity review for EinsteinPy comparisons and gravitational-wave
+   data-analysis review for GWpy, PyCBC and Bilby comparisons.
+
+The comparison track is valuable because it connects inspectable algorithms to
+tools used in practice. Its cost is a larger environment matrix, more API churn
+and additional cognitive load. A failed spike or an unclear learning question
+is therefore a reason to document the deferral, not to force the library into
+the training.
 
 ### Data policy
 
@@ -569,13 +613,18 @@ the notebooks and participant conclusions distinguish SNR from significance.
 
 ### Milestone 5 -- observational extension
 
-- complete the dependency and data-provenance spikes;
+- complete and record separate dependency spikes for Astropy, EinsteinPy,
+  GWpy, PyCBC and Bilby, including explicit defer/adopt decisions;
 - add the GWOSC download workflow and observational notebook;
+- add only those optional comparison notebooks whose spike, learning question
+  and review path satisfy the comparison-track rules; do not make them release
+  blockers;
 - have a gravitational-wave data-analysis specialist review the entire path.
 
 **Gate:** the workflow is reproducible from documented inputs, uses a waveform
 model appropriate to the selected data interval and makes only supported
-claims.
+claims. Each adopted comparison reproduces a declared core quantity within a
+stated tolerance or explains a physically meaningful model difference.
 
 ### Milestone 6 -- standalone release candidate
 
@@ -619,6 +668,7 @@ A module is complete only when all of the following are true:
 | Exaggerated examples are mistaken for realistic predictions | Participants form incorrect physical intuitions | Separate visualization parameters from realistic cases and label both in plots and prose. |
 | Solver completion is accepted as scientific correctness | Plausible but wrong trajectories or roots pass | Test invariants, residuals, limits and convergence against independent references. |
 | Specialist packages dominate setup and maintenance | Participants fail before reaching the learning objectives | Keep the core on NumPy/SciPy; isolate and test optional environments. |
+| Specialist comparisons turn into API tours or a parallel curriculum | Core computational reasoning is displaced and maintenance grows without a clear learning benefit | Start from one established core result, ask one comparison question and defer any library without a justified objective and review path. |
 | Real-data downloads fail or change | Core notebooks and CI become unreliable | Make synthetic offline data the core; use explicit download scripts, provenance and checksums for extensions. |
 | Pedagogical matched filtering is described as detection | The course overstates scientific validity | Use known injections, state assumptions, distinguish SNR from significance and require domain review. |
 | Notebook helpers hide the algorithm | Participants can run code but cannot reason about it | Keep helpers short and inspectable; show the essential algorithm before higher-level packages. |
@@ -638,3 +688,5 @@ A module is complete only when all of the following are true:
 6. Review and pilot modules 1--5 before starting synthetic detection material,
    so event, tolerance, waveform-convention and sampling problems are not
    copied into the matched-filtering workflow.
+7. Run the five specialist-library spikes independently and record an
+   adopt/defer decision before creating any comparison notebook.

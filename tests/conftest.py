@@ -60,3 +60,19 @@ def waveforms() -> ModuleType:
         "source-code/05_gravitational_waves/waveforms.py",
         "waveforms",
     )
+
+
+@pytest.fixture(scope="session")
+def detection() -> ModuleType:
+    return load_module(
+        "source-code/06_gravitational_wave_detection/detection.py",
+        "detection",
+    )
+
+
+@pytest.fixture(scope="session")
+def observational() -> ModuleType:
+    return load_module(
+        "source-code/06_gravitational_wave_detection/observational.py",
+        "observational",
+    )

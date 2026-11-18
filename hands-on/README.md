@@ -29,3 +29,8 @@ exercise is the completion check for its module.
   capture threshold without discarding undetermined classifications.
 - [`05_gravitational_waves/`](05_gravitational_waves/): predict chirp-mass
   scaling and diagnose an intentionally undersampled waveform.
+- [`06_gravitational_wave_detection/`](06_gravitational_wave_detection/):
+  recover a known-template injection and challenge it with mismatch and a new
+  noise realization.
+- [`07_capstone/`](07_capstone/): sweep an equal-mass template bank over the
+  offline fixture and report a defensible synthetic recovery.

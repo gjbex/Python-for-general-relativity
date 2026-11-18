@@ -15,10 +15,15 @@ Explanatory notebooks and small numerical routines for the training.
    scattering and the critical impact parameter.
 5. [`05_gravitational_waves/`](05_gravitational_waves/): polarization tensors,
    a leading-order inspiral chirp, sampling and Fourier analysis.
+6. [`06_gravitational_wave_detection/`](06_gravitational_wave_detection/):
+   seeded noise, PSDs, whitening, matched filtering, offline HDF5 data and an
+   optional checksummed GW150914 extension.
 
-The remaining modules in `IMPLEMENTATION_PLAN.md` have not yet been
-implemented. Modules 1--5 pass automated checks but still need independent
-domain review and participant pilots before release.
+Optional Astropy, EinsteinPy, GWpy and PyCBC comparison notebooks connect the
+transparent core calculations to domain libraries without making them
+prerequisites. Bilby inference is deferred. The available material passes
+automated checks but is not marked complete; external review and participant
+pilots are deferred until the full training can be assessed together.
 
 
 ## Running the notebooks

@@ -32,6 +32,12 @@ DEFAULT_NOTEBOOKS = [
     "source-code/05_gravitational_waves/02_inspiral_chirp.ipynb",
     "source-code/05_gravitational_waves/03_sampling_and_fft.ipynb",
     "hands-on/05_gravitational_waves/solutions/chirp_mass_and_sampling_solution.ipynb",
+    "source-code/06_gravitational_wave_detection/01_noise_and_psd.ipynb",
+    "source-code/06_gravitational_wave_detection/02_whitening.ipynb",
+    "source-code/06_gravitational_wave_detection/03_matched_filter.ipynb",
+    "source-code/06_gravitational_wave_detection/04_detector_data.ipynb",
+    "hands-on/06_gravitational_wave_detection/solutions/recover_synthetic_injection_solution.ipynb",
+    "hands-on/07_capstone/solutions/synthetic_detection_capstone_solution.ipynb",
 ]
 
 

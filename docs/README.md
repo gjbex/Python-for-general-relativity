@@ -39,11 +39,13 @@ is:
 6. gravitational-wave detection;
 7. a synthetic and, optionally, observational capstone.
 
-Modules 1--5 are implemented and pass automated numerical and notebook checks,
-but still require independent domain review and participant pilots. Modules 6
-and 7 are planned but are not yet participant-ready. A future instructor-led
-schedule will include setup, questions, exercises, solution discussion, breaks
-and contingency rather than reporting only presentation time.
+Modules 1--6, synthetic capstone stage A and the optional observational
+extension are implemented and pass their automated numerical and notebook
+checks, but they are not considered complete. External review and participant
+pilots are deferred until the complete training can be assessed together. A future
+instructor-led schedule will include setup, questions, exercises, solution
+discussion, breaks and contingency rather than reporting only presentation
+time.
 
 
 ## Training materials
@@ -57,6 +59,13 @@ and contingency rather than reporting only presentation time.
   describes installation and verification.
 - [`docs/conventions.md`](conventions.md) records the notation and notebook
   conventions used by the implemented modules.
+- [`docs/learning-paths.md`](learning-paths.md) separates the ordered physics
+  path from technique-focused computational selections.
+- [`docs/python-library-concepts.md`](python-library-concepts.md) maps every
+  tutorial and exercise to the Python-library concepts it teaches or
+  reinforces.
+- [`docs/specialist-library-spikes.md`](specialist-library-spikes.md) records
+  the optional dependency checks, environment cost and adopt/defer decisions.
 
 For self-paced use, follow each module README and complete its exercise before
 reading the solution. In an instructor-led session, the instructor may select
@@ -121,8 +130,11 @@ environment and run JupyterLab. The initial locked Pixi environment is
 validated on Linux. The Conda-compatible environment is provided for other
 platforms but has not yet received the same clean-environment validation.
 
-Modules 1--5 work offline after installation. They require no account, remote
-service, GPU or observational data download.
+Modules 1--6 and synthetic capstone stage A work offline after installation.
+They require no account, remote service, GPU or observational data download.
+The milestone 5 GW150914 notebook is explicitly optional and requires one
+checksummed download step. Specialist comparison notebooks use separate Pixi
+environments so they cannot silently become core dependencies.
 
 
 ## Level of the Material
@@ -130,8 +142,9 @@ service, GPU or observational data download.
 Modules 1 and 2 are introductory to intermediate scientific Python applied to
 relativity. Modules 3 and 4 are intermediate numerical-methods material.
 Module 5 introduces intermediate signal processing through a simplified
-inspiral model. Optional tensor algebra, ray tracing and observational data
-analysis will be advanced extensions rather than hidden prerequisites.
+inspiral model. Module 6 and capstone stage A introduce intermediate PSD,
+whitening and matched-filter reasoning. The observational and specialist
+comparisons are advanced extensions rather than hidden prerequisites.
 
 
 ## Trainer(s)
